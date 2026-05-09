@@ -22,6 +22,7 @@ set(COMPONENT_REQUIRES
     log
     freertos
     driver
+    esp_driver_gpio
     esp_wifi
     spi_flash
     esp_timer

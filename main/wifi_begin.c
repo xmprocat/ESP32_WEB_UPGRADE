@@ -63,7 +63,7 @@ void WiFi_AP_init()
     ap_config.ap.ssid_len = strlen(AP_SSID);
     snprintf((char*)ap_config.ap.password, sizeof(ap_config.ap.password), "%s", AP_PWD);
 
-    ESP_ERROR_CHECK(esp_wifi_set_config(ESP_IF_WIFI_AP, &ap_config));
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap_config));
 
     ESP_LOGI(TAG, "WiFi AP started: SSID=%s  PWD=%s  CH=%d  MaxConn=%d",
              AP_SSID, AP_PWD,
@@ -87,7 +87,7 @@ void WiFi_STA_init()
     memset(&wifi_config, 0, sizeof(wifi_config_t));
     snprintf((char*)wifi_config.sta.ssid, 32, "%s", STA_SSID);
     snprintf((char*)wifi_config.sta.password, 64, "%s", STA_PWD);
-    ESP_ERROR_CHECK(esp_wifi_set_config(ESP_IF_WIFI_STA, &wifi_config) );
+    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &wifi_config) );
 
     ESP_LOGI(TAG, "WiFi_STA_init finished----SSID:%s password:%s",
              (char*)wifi_config.sta.ssid, (char*)wifi_config.sta.password);
